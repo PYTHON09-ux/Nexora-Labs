@@ -5,6 +5,9 @@ import helmet from 'helmet';
 import mongoose from 'mongoose';
 import { v2 as cloudinary } from 'cloudinary';
 import routes from './routes.js';
+import { Server } from 'socket.io';
+import jwt from 'jsonwebtoken';
+import { User } from './models.js';
 
 const { MONGODB_URI, JWT_SECRET, CLIENT_URL, PORT = 5000 } = process.env;
 if (!MONGODB_URI || !JWT_SECRET) throw new Error('Set MONGODB_URI and JWT_SECRET in .env');
@@ -24,4 +27,13 @@ app.use((err, req, res, next) => {
 });
 
 await mongoose.connect(MONGODB_URI);
-app.listen(PORT, () => console.log(`API on port ${PORT}`));
+const http = app.listen(PORT, () => console.log(`API on port ${PORT}`));
+const io = new Server(http, { cors: { origin: CLIENT_URL } });
+io.use(async (socket, next) => {
+  try {
+    const user = await User.findById(jwt.verify(socket.handshake.auth.token, JWT_SECRET).id);
+    socket.join(user.role === 'admin' ? 'admins' : `user:${user.id}`);
+    next();
+  } catch { next(new Error('Unauthorized')); }
+});
+app.set('io', io);

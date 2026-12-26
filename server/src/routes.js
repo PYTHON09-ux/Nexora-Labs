@@ -94,7 +94,9 @@ const requestSchema = z.object({
 });
 r.post('/requests', auth, upload.array('files'), validate(requestSchema), async (req, res) => {
   const attachments = await Promise.all((req.files ?? []).map((f) => store(f, 'authenticated')));
-  res.status(201).json(await Request.create({ ...req.body, attachments, user: req.user.id }));
+  const doc = await Request.create({ ...req.body, attachments, user: req.user.id });
+  req.app.get('io')?.to('admins').emit('notice', `New request: ${doc.title}`);
+  res.status(201).json(doc);
 });
 r.get('/requests', auth, async (req, res) => {
   const filter = req.user.role === 'admin' ? {} : { user: req.user.id };
@@ -112,6 +114,7 @@ r.patch('/admin/requests/:id', admin, validate(z.object({
 }).partial()), async (req, res) => {
   const doc = await Request.findByIdAndUpdate(req.params.id, req.body, { new: true });
   if (!doc) throw fail(404, 'Request not found');
+  req.app.get('io')?.to(`user:${doc.user}`).emit('notice', `"${doc.title}" was updated`);
   res.json(doc);
 });
 
