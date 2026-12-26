@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom';
 import { Home, Projects, Detail, Services, About } from './pages.jsx';
 import { Account, RequestForm, Dashboard, Notices } from './account.jsx';
+import Admin from './admin.jsx';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
@@ -16,7 +17,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="/" element={<Home />} /><Route path="/projects" element={<Projects />} />
       <Route path="/projects/:slug" element={<Detail />} /><Route path="/services" element={<Services />} />
       <Route path="/about" element={<About />} />
-      <Route path="/request" element={<RequestForm />} /><Route path="/account" element={<Account />} /><Route path="/dashboard" element={<Dashboard />} />
+      <Route path="/request" element={<RequestForm />} /><Route path="/account" element={<Account />} /><Route path="/dashboard" element={<Dashboard />} /><Route path="/admin" element={<Admin />} />
       <Route path="*" element={<p className="wrap py-20">Page not found. <Link to="/">Go home</Link></p>} />
     </Routes></main>
     <footer className="wrap border-t border-line py-8 text-sm">Nexora Labs. Build beyond the possible.</footer>

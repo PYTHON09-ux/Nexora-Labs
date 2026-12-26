@@ -10,6 +10,7 @@ import { auth, admin, validate, upload, store, remove, fail } from './middleware
 const r = Router();
 const text = z.string().trim().min(1).max(5000);
 const list = z.array(text).max(30);
+const optional = z.string().trim().max(5000);
 
 // Auth
 const limit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20 });
@@ -31,9 +32,9 @@ r.get('/auth/me', auth, (req, res) => res.json(req.user));
 
 // Projects
 const projectSchema = z.object({
-  title: text, summary: text, overview: text, problem: text, architecture: text, category: text,
+  title: text, summary: optional, overview: optional, problem: optional, architecture: optional, category: optional,
   languages: list, technologies: list, difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']),
-  projectType: text, price: z.number().nonnegative().nullable(), features: list, outcomes: list,
+  projectType: optional, price: z.number().nonnegative().nullable(), features: list, outcomes: list,
   deliverables: list, hasDocs: z.boolean(), demoVideos: z.array(z.string().url()),
   featured: z.boolean(), published: z.boolean(),
 }).partial();
@@ -110,7 +111,7 @@ r.get('/requests/:id/files/:index', auth, async (req, res) => {
     resource_type: f.resourceType, type: f.deliveryType, expires_at: Math.floor(Date.now() / 1000) + 300 }) });
 });
 r.patch('/admin/requests/:id', admin, validate(z.object({
-  status: z.enum(Request.schema.path('status').enumValues), adminNote: text,
+  status: z.enum(Request.schema.path('status').enumValues), adminNote: optional,
 }).partial()), async (req, res) => {
   const doc = await Request.findByIdAndUpdate(req.params.id, req.body, { new: true });
   if (!doc) throw fail(404, 'Request not found');
