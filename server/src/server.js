@@ -15,6 +15,7 @@ cloudinary.config({ cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
   api_key: process.env.CLOUDINARY_API_KEY, api_secret: process.env.CLOUDINARY_API_SECRET });
 
 const app = express();
+app.set('trust proxy', 1);
 app.use(helmet(), cors({ origin: CLIENT_URL }), express.json({ limit: '200kb' }));
 app.use('/api', routes);
 app.use((req, res) => res.status(404).json({ message: 'Not found' }));
@@ -27,13 +28,18 @@ app.use((err, req, res, next) => {
 });
 
 await mongoose.connect(MONGODB_URI);
-const http = app.listen(PORT, () => console.log(`API on port ${PORT}`));
-const io = new Server(http, { cors: { origin: CLIENT_URL } });
-io.use(async (socket, next) => {
-  try {
-    const user = await User.findById(jwt.verify(socket.handshake.auth.token, JWT_SECRET).id);
-    socket.join(user.role === 'admin' ? 'admins' : `user:${user.id}`);
-    next();
-  } catch { next(new Error('Unauthorized')); }
-});
-app.set('io', io);
+// Vercel runs the exported app. Live alerts need one long-running server, so they start only elsewhere.
+if (!process.env.VERCEL) {
+  const http = app.listen(PORT, () => console.log(`API on port ${PORT}`));
+  const io = new Server(http, { cors: { origin: CLIENT_URL } });
+  io.use(async (socket, next) => {
+    try {
+      const user = await User.findById(jwt.verify(socket.handshake.auth.token, JWT_SECRET).id);
+      socket.join(user.role === 'admin' ? 'admins' : `user:${user.id}`);
+      next();
+    } catch { next(new Error('Unauthorized')); }
+  });
+  app.set('io', io);
+}
+
+export default app;

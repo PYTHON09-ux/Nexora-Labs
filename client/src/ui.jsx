@@ -19,8 +19,9 @@ export function useApi(url, params) {
 export const price = (p) => p.price == null ? 'Request quote' : `₹${p.price.toLocaleString('en-IN')}`;
 
 export const Card = ({ p }) => (
-  <article className="flex flex-col rounded-lg border border-line bg-panel overflow-hidden">
-    {p.thumbnail?.url && <img src={p.thumbnail.url} alt="" loading="lazy" className="aspect-video object-cover" />}
+  <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-blue">
+    <p className="border-b border-line px-4 py-2 font-mono text-xs">~/{p.slug}</p>
+    <div className="aspect-video overflow-hidden bg-gradient-to-br from-blue/50 via-violet/20 to-panel">{p.thumbnail?.url && <img src={p.thumbnail.url} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />}</div>
     <div className="flex flex-1 flex-col gap-3 p-5">
       <h3 className="text-xl">{p.title}</h3>
       <p className="text-sm">{p.summary}</p>

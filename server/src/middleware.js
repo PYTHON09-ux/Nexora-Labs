@@ -27,7 +27,7 @@ const allowed = {
 };
 export const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 10 * 1024 * 1024, files: 5 },
+  limits: { fileSize: 4 * 1024 * 1024, files: 5 },
   fileFilter: (req, f, cb) => {
     const ok = allowed[path.extname(f.originalname).toLowerCase()]?.includes(f.mimetype);
     cb(ok ? null : fail(400, 'Only JPG, PNG, WebP, PDF or ZIP files are allowed'), ok);

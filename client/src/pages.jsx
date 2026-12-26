@@ -1,8 +1,10 @@
 import { lazy, Suspense, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
+import { BrainCircuit, Sparkles, Blocks, Cpu, Bot, ShieldCheck } from 'lucide-react';
 import { useApi, Grid, price } from './ui.jsx';
 
+import { PageHead, Window } from './tools.jsx';
 const Lattice = lazy(() => import('./Lattice.jsx'));
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 
@@ -25,33 +27,64 @@ const Steps = () => (
       <h3 className="text-xl">{i + 1}. {t}</h3><p>{d}</p></motion.li>))}</ol>
 );
 const Cta = () => (
-  <section className="section text-center"><h2>Have something in mind?</h2><Link className="btn" to="/request">Request a custom project</Link></section>
+  <section className="wrap my-20 rounded-3xl border border-line bg-gradient-to-br from-violet/30 via-panel to-ink py-24 text-center"><h2 className="md:text-6xl">What will you build next?</h2><Link className="btn" to="/request">Request a custom project</Link></section>
 );
 
+const fields = [
+  [BrainCircuit, 'AI and machine learning', 'Models that classify, predict and see, from dataset to deployed API.', '#3D6BFF', 'AI / ML'],
+  [Sparkles, 'Generative and agentic AI', 'Assistants, retrieval systems and agents that carry out multi-step tasks.', '#8B5CF6', 'Generative AI'],
+  [Blocks, 'Blockchain and Web3', 'Smart contracts, wallets and decentralised applications.', '#22D3EE', 'Blockchain'],
+  [Cpu, 'IoT and embedded systems', 'Firmware, sensors and the dashboards that read them.', '#2DD4BF', 'IoT'],
+  [Bot, 'Robotics and automation', 'Control, sensing and movement in physical systems.', '#F59E0B', 'Robotics'],
+  [ShieldCheck, 'Cybersecurity', 'Secure design, testing and defensive tooling.', '#F472B6', 'Cybersecurity'],
+];
+
 export function Home() {
+  const [active, setActive] = useState(0);
+  const [, , about, color, category] = fields[active];
   const projects = useApi('/projects', { featured: true });
   const faqs = useApi('/faqs').data, quotes = useApi('/testimonials').data;
   return (<MotionConfig reducedMotion="user">
-    <section className="wrap grid items-center gap-8 py-12 md:grid-cols-2 md:min-h-[80vh]">
-      <div>
-        <h1 className="text-4xl md:text-6xl font-bold">Ideas Into Intelligence. Technology Into Reality.</h1>
-        <p className="my-6 text-lg">Projects, one-to-one mentorship and development help across AI, blockchain, web, IoT and more.</p>
-        <div className="flex flex-wrap gap-3"><Link className="btn" to="/projects">Explore Projects</Link><Link className="ghost" to="/request">Request a Custom Project</Link></div>
+    <section className="relative flex min-h-[88vh] items-end overflow-hidden md:items-center">
+      <div className="absolute inset-x-0 top-0 h-[55%] md:inset-y-0 md:left-[34%] md:h-full">
+        {webgl ? <Suspense fallback={null}><Lattice color={color} /></Suspense>
+          : <div className="mx-auto mt-24 h-64 w-64 rounded-full blur-sm" style={{ background: `radial-gradient(${color}, transparent 70%)` }} />}
       </div>
-      <div className="h-80 md:h-[32rem]">
-        {webgl ? <Suspense fallback={null}><Lattice /></Suspense>
-          : <div className="m-auto h-64 w-64 rounded-full border border-violet bg-panel" />}
-      </div>
+      <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} className="wrap relative w-full pb-16 pointer-events-none">
+        <h1 className="max-w-3xl text-5xl font-bold leading-[1.02] md:text-7xl">Ideas Into Intelligence. Technology Into Reality.</h1>
+        <p className="my-7 max-w-md text-lg">Projects, one-to-one mentorship and development help across software, AI and hardware.</p>
+        <div className="pointer-events-auto flex flex-wrap gap-3"><Link className="btn" to="/projects">Explore Projects</Link><Link className="ghost" to="/request">Request a Custom Project</Link></div>
+      </motion.div>
     </section>
-    <section className="section"><h2>What we work with</h2>
-      <p className="text-2xl leading-loose text-white font-display">AI and ML, generative and agentic AI, blockchain, full stack, mobile, IoT, robotics, embedded systems, cybersecurity, cloud, DevOps and data science.</p></section>
+
+    <section className="section"><h2>Pick a field to explore</h2>
+      <div className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
+        <div>{fields.map(([Icon, name, , c], i) => <button key={name} aria-pressed={i === active}
+          onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
+          className={`flex w-full items-center gap-4 border-b border-line py-5 text-left font-display text-2xl transition-all md:text-3xl ${i === active ? 'pl-4 text-white' : ''}`}>
+          <Icon style={{ color: c }} />{name}</button>)}</div>
+        <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="self-start rounded-2xl border border-line p-8 md:sticky md:top-28"
+          style={{ background: `linear-gradient(150deg, ${color}33, #0D1326 60%)` }}>
+          <p className="mb-6 text-xl text-white">{about}</p><Link className="ghost" to={`/projects?category=${encodeURIComponent(category)}`}>See these projects</Link>
+        </motion.div>
+      </div></section>
+
     {projects.data?.items.length > 0 && <section className="section"><h2>Featured projects</h2><Grid items={projects.data.items.slice(0, 3)} /></section>}
-    <section className="section grid gap-10 md:grid-cols-2"><div><h2>How we work</h2><p>Why Nexora Labs: a clear scope before work starts, progress you can review, and an explanation of what was built so you can maintain it.</p></div><Steps /></section>
-    <section className="section"><h2>Learn one to one</h2><p className="mb-6 max-w-xl">Work with a mentor on your own project and understand every part of it.</p><Link className="ghost" to="/services">See our services</Link></section>
+
+    <section className="section"><h2>From idea to handover</h2>
+      <ol className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">{steps.map(([t, d], i) =>
+        <li key={t} className="bg-ink p-6 transition-colors hover:bg-panel"><span className="font-display text-5xl text-blue">{i + 1}</span><h3 className="mt-8 mb-2 text-xl">{t}</h3><p>{d}</p></li>)}</ol></section>
+
+    <section className="section grid gap-5 md:grid-cols-5">
+      <div className="rounded-2xl bg-blue p-10 text-white md:col-span-3"><h2 className="md:text-5xl">A mentor, your code, one to one.</h2>
+        <p className="mb-8 max-w-md">Work through your own project and understand every decision in it.</p><Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-ink" to="/request?service=One-to-one%20mentorship">Ask for mentorship</Link></div>
+      <ul className="space-y-6 rounded-2xl border border-line p-8 md:col-span-2">{[['Scope first', 'You know the deliverables before work starts.'], ['Visible progress', 'Review the work as it is built.'], ['Yours to maintain', 'Code, documentation and a walkthrough.']].map(([t, d]) =>
+        <li key={t}><h3 className="text-xl">{t}</h3><p>{d}</p></li>)}</ul></section>
+
     {quotes?.length > 0 && <section className="section"><h2>What people say</h2><div className="grid gap-8 md:grid-cols-2">{quotes.map((q) =>
-      <blockquote key={q._id}><p className="text-xl text-white">“{q.quote}”</p><footer className="mt-2">{q.name}, {q.role}</footer></blockquote>)}</div></section>}
+      <blockquote key={q._id}><p className="font-display text-2xl text-white">“{q.quote}”</p><footer className="mt-3">{q.name}, {q.role}</footer></blockquote>)}</div></section>}
     {faqs?.length > 0 && <section className="section"><h2>Questions</h2>{faqs.map((f) =>
-      <details key={f._id} className="border-b border-line py-4"><summary className="cursor-pointer text-white">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
+      <details key={f._id} className="border-b border-line py-5"><summary className="cursor-pointer text-lg text-white">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
     <Cta />
   </MotionConfig>);
 }
@@ -66,8 +99,8 @@ export function Projects() {
       <option value="">{label}</option>{options.map((o) => <option key={o}>{o}</option>)}</select>);
   const input = (k, label) => <input aria-label={label} placeholder={label} className="field" value={params.get(k) || ''} onChange={(e) => set(k, e.target.value)} />;
   const page = Number(params.get('page') || 1);
-  return (<div className="wrap py-12"><h1 className="text-4xl mb-8">Projects</h1>
-    <div className="mb-8 flex flex-wrap gap-3">{input('q', 'Search')}{select('category', 'All categories', categories)}
+  return (<div className="wrap py-12"><PageHead title="Projects" sub="Browse by category, language, technology or difficulty." file="terminal" code={`$ nexora search\n  category: ${params.get('category') || 'any'}\n  difficulty: ${params.get('difficulty') || 'any'}\n  results: ${data ? data.total : '...'}`} />
+    <div className="mb-8 flex flex-wrap gap-3 rounded-xl border border-line bg-panel p-3">{input('q', 'Search')}{select('category', 'All categories', categories)}
       {input('language', 'Language (exact)')}{input('technology', 'Technology (exact)')}
       {select('difficulty', 'Any difficulty', ['Beginner', 'Intermediate', 'Advanced'])}{select('sort', 'Latest', ['popular', 'price'])}</div>
     {loading ? <p>Loading projects…</p> : error ? <p>Projects couldn’t load. Check that the API is running, then refresh.</p>
@@ -101,18 +134,32 @@ export function Detail() {
 
 export function Services() {
   const [open, setOpen] = useState(0);
-  return (<div className="wrap py-12"><h1 className="text-4xl mb-8">Services</h1>
-    {services.map(([name, desc, tech], i) => <div key={name} className="border-b border-line">
-      <button className="w-full py-5 text-left font-display text-2xl text-white" aria-expanded={open === i} onClick={() => setOpen(open === i ? -1 : i)}>{name}</button>
-      {open === i && <div className="pb-6"><p>{desc}</p><p className="my-2 text-cyan">{tech}</p>
-        <p className="mb-4">Includes a scoping discussion, agreed deliverables and a walkthrough.</p><Link className="btn" to={`/request?service=${encodeURIComponent(name)}`}>Submit a request</Link></div>}
-    </div>)}<h2 className="mt-16">How it works</h2><Steps /></div>);
+  const [name, desc, tech] = services[open];
+  return (<div className="wrap py-12">
+    <PageHead title="Services" sub="Pick a service to see what it covers." file="services.sh" code={`$ ./start --service\n  "${name}"\n  stack: ${tech}`} />
+    <Window name="nexora / services">
+      <div className="grid md:grid-cols-[18rem_1fr]">
+        <nav className="border-b border-line p-2 md:border-b-0 md:border-r">{services.map(([n], i) =>
+          <button key={n} aria-pressed={i === open} onClick={() => setOpen(i)} className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${i === open ? 'bg-blue text-white' : 'hover:text-white'}`}>{n}</button>)}</nav>
+        <motion.div key={open} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="p-8">
+          <h2>{name}</h2><p className="text-lg text-white">{desc}</p>
+          <div className="my-6 flex flex-wrap gap-2">{tech.split(', ').map((t) => <span key={t} className="rounded border border-line px-3 py-1 font-mono text-sm text-cyan">{t}</span>)}</div>
+          <p className="mb-8">Includes a scoping discussion, agreed deliverables and a walkthrough.</p>
+          <Link className="btn" to={`/request?service=${encodeURIComponent(name)}`}>Submit a request</Link>
+        </motion.div>
+      </div>
+    </Window>
+    <h2 className="mt-20">How it works</h2><Steps /></div>);
 }
 
 export function About() {
-  return (<div className="wrap py-12"><h1 className="text-4xl mb-6">About Nexora Labs</h1>
-    <p className="max-w-2xl text-lg">A technology studio for students, developers and researchers working in software, AI and hardware.</p>
-    {[['Vision', 'Advanced technology that more people can understand and build.'], ['Mission', 'Turn ideas into working projects and teach how they work.'], ['Philosophy', 'Start from the problem, keep designs simple and explain decisions.']].map(([t, d]) =>
-      <section key={t} className="mt-10"><h2 className="mb-2">{t}</h2><p>{d}</p></section>)}
-    <h2 className="mt-16">Our approach</h2><Steps /></div>);
+  const log = [['Vision', 'Advanced technology that more people can understand and build.'], ['Mission', 'Turn ideas into working projects and teach how they work.'],
+    ['Approach', 'Agree the scope, build in the open and hand over with documentation.'], ['Philosophy', 'Start from the problem, keep designs simple and explain decisions.']];
+  return (<div className="wrap py-12">
+    <PageHead title="About us" sub="A technology studio for students, developers and researchers working in software, AI and hardware." file="README.md" code={'# Nexora Labs\nBuild beyond the possible.'} />
+    <Window name="git log --graph">
+      <ol className="m-6 border-l-2 border-blue md:m-10">{log.map(([t, d]) =>
+        <motion.li key={t} initial={{ opacity: 0.2 }} whileInView={{ opacity: 1 }} viewport={{ margin: '-80px' }} className="relative pb-10 pl-8 last:pb-0">
+          <i className="absolute -left-[9px] top-1.5 h-4 w-4 rounded-full border-2 border-cyan bg-ink" /><h2 className="mb-1 text-2xl">{t}</h2><p>{d}</p></motion.li>)}</ol>
+    </Window></div>);
 }
