@@ -1,13 +1,12 @@
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, BrainCircuit, ChartScatter, Layers, MessageCircle, Users } from 'lucide-react';
 import { useApi, Grid } from './ui.jsx';
 
-const Glyph = lazy(() => import('./Glyph.jsx'));
-const areas = [['web', 'Full stack', 'MERN and Java web apps', '/projects?category=MERN+Stack', '#6578FF'],
-  ['ai', 'AI products', 'Assistants and smart features', '/projects?category=Generative+AI', '#FF5A1F'],
-  ['data', 'Python and ML', 'Models on real data', '/projects?category=AI+%2F+ML', '#17A392'],
-  ['mentor', 'Mentorship', 'One to one, in your language', '/request?service=One-to-one%20mentorship', '#8F73FF']];
+const areas = [[Layers, 'Full stack', 'MERN and Java web apps', '/projects?category=MERN+Stack'],
+  [BrainCircuit, 'AI products', 'Assistants and smart features', '/projects?category=Generative+AI'],
+  [ChartScatter, 'Python and ML', 'Models on real data', '/projects?category=AI+%2F+ML'],
+  [Users, 'Mentorship', 'One to one, in your language', '/request?service=One-to-one%20mentorship']];
 
 function Finder() {
   const [language, setLanguage] = useState('Java'), [difficulty, setDifficulty] = useState('Beginner');
@@ -30,7 +29,6 @@ function Finder() {
 }
 
 export default function Home() {
-  const [hover, setHover] = useState(null);
   const projects = useApi('/projects', { featured: true });
   const faqs = useApi('/faqs').data, quotes = useApi('/testimonials').data;
   return (<>
@@ -39,10 +37,9 @@ export default function Home() {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-6"><p className="max-w-md text-lg">Real projects, one-to-one mentors and your choice of language.</p>
         <div className="flex flex-wrap gap-3"><Link className="btn" to="/projects">Explore projects</Link><Link className="ghost" to="/request">Request a mentor</Link></div></div>
     </section>
-    <div className="wrap grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-4">{areas.map(([kind, name, text, to, color]) =>
-      <Link key={kind} to={to} onMouseEnter={() => setHover(kind)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(kind)} onBlur={() => setHover(null)}
-        className="rounded-2xl border border-line bg-panel p-5 transition hover:-translate-y-2 hover:border-head">
-        <div className="h-36"><Suspense fallback={null}><Glyph kind={kind} color={color} fast={hover === kind} /></Suspense></div>
+    <div className="wrap grid gap-3 pb-20 sm:grid-cols-2 lg:grid-cols-4">{areas.map(([Icon, name, text, to]) =>
+      <Link key={name} to={to} className="group rounded-2xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-blue">
+        <span className="mb-8 inline-flex rounded-xl border border-line p-3 text-blue transition group-hover:border-blue"><Icon size={28} strokeWidth={1.5} aria-hidden="true" /></span>
         <h3 className="text-2xl">{name}</h3><p>{text}</p></Link>)}</div>
     <Finder />
     {projects.data?.items.length > 0 && <section className="section"><h2>Featured builds</h2><Grid items={projects.data.items.slice(0, 3)} /></section>}
