@@ -8,7 +8,7 @@ h2 { @apply text-3xl md:text-5xl mb-8; }
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-5; }
   .section { @apply wrap py-20 border-t border-line; }
-  .btn { @apply inline-block rounded-lg bg-head px-6 py-3 font-medium text-[#fff] transition hover:bg-blue; }
+  .btn { @apply inline-block rounded-lg bg-head px-6 py-3 font-medium text-ink transition hover:bg-blue; }
   .ghost { @apply inline-block rounded-lg border border-head px-6 py-3 text-head transition hover:bg-head hover:text-ink; }
   .field { @apply rounded-lg border border-line bg-panel px-3 py-2 text-head; }
 }
