@@ -32,3 +32,4 @@ main article.group:nth-child(3n+1):hover { border-color: #22D3EE; box-shadow: 0 
 main article.group:nth-child(3n+2):hover { border-color: #E879F9; box-shadow: 0 12px 32px #E879F933; }
 main article.group:nth-child(3n):hover { border-color: #FBBF24; box-shadow: 0 12px 32px #FBBF2433; }
 body { background-image: radial-gradient(45rem 30rem at 0 10%, #22D3EE1A, transparent), radial-gradient(45rem 30rem at 100% 35%, #DB27771A, transparent), radial-gradient(50rem 35rem at 20% 85%, #7C3AED22, transparent); background-size: auto; }
+footer { padding-bottom: 5rem; }
