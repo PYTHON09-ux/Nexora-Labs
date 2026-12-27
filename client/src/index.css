@@ -1,19 +1,15 @@
 @tailwind base; @tailwind components; @tailwind utilities;
 body { @apply bg-ink text-mist font-sans antialiased; }
-h1,h2,h3 { @apply font-display text-white tracking-tight; }
-h2 { @apply text-3xl md:text-4xl mb-8; }
-:focus-visible { @apply outline outline-2 outline-cyan outline-offset-2; }
+h1,h2,h3 { @apply font-display text-head tracking-tight; }
+h2 { @apply text-3xl md:text-5xl mb-8; }
+:focus-visible { @apply outline outline-2 outline-blue outline-offset-2; }
 @layer components {
   .wrap { @apply mx-auto max-w-6xl px-5; }
-  .section { @apply wrap py-20; }
-  .btn { @apply inline-block rounded-full bg-blue px-6 py-3 font-medium text-white transition hover:-translate-y-0.5 hover:brightness-110; }
-  .ghost { @apply inline-block rounded-full border border-line px-6 py-3 text-white transition hover:-translate-y-0.5 hover:border-violet; }
-  .field { @apply rounded-xl border border-line bg-panel px-3 py-2 text-white; }
+  .section { @apply wrap py-20 border-t border-line; }
+  .btn { @apply inline-block rounded-lg bg-head px-6 py-3 font-medium text-[#fff] transition hover:bg-blue; }
+  .ghost { @apply inline-block rounded-lg border border-head px-6 py-3 text-head transition hover:bg-head hover:text-[#fff]; }
+  .field { @apply rounded-lg border border-line bg-panel px-3 py-2 text-head; }
 }
-.gradient-text { background: linear-gradient(90deg, #A78BFA, #5EEAD4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.gradient-text { color: #2B44FF; }
 .grid > * { min-width: 0; }
-.rise { animation: rise .6s ease both; }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-footer { padding-bottom: 5rem; }
 @media (max-width: 640px) { h1 { font-size: 2.5rem !important; line-height: 1.1 !important; } .field { width: 100%; } }
-@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }

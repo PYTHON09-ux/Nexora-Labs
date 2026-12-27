@@ -63,7 +63,7 @@ function Manage({ path, fields, label, images }) {
     <Status list={list} />
     {edit && <Editor key={edit._id || 'new'} fields={fields} item={edit} onSave={save} onCancel={() => setEdit(null)} />}
     {list.data?.map((x) => <div key={x._id} className="border-b border-line py-4">
-      <p className="text-white">{x[label]} <span className="text-mist">({x.published ? 'published' : 'draft'})</span></p>
+      <p className="text-head">{x[label]} <span className="text-mist">({x.published ? 'published' : 'draft'})</span></p>
       <div className="mt-2 flex flex-wrap items-center gap-4">
         <button className="text-cyan" onClick={() => setEdit(x)}>Edit</button>
         <button className="text-red-400" onClick={() => window.confirm(`Delete “${x[label]}”?`) && list.run(() => api.delete(`/admin/${path}/${x._id}`))}>Delete</button>
@@ -85,7 +85,7 @@ function Requests() {
     {list.data?.map((r) => <article key={r._id} className="border-b border-line py-5">
       <h2 className="mb-1 text-2xl">{r.title}</h2>
       <p>{r.user?.name} ({r.user?.email}). {r.service}. Budget: {r.budget || 'not given'}. Deadline: {r.deadline?.slice(0, 10) || 'not given'}</p>
-      <p className="my-2 whitespace-pre-line text-white">{r.description}</p>
+      <p className="my-2 whitespace-pre-line text-head">{r.description}</p>
       {r.attachments.map((f, i) => <button key={f.publicId} className="mr-4 text-cyan" onClick={() => open(r._id, i)}>{f.name}</button>)}
       <Editor fields={[['status', statuses], ['adminNote', 'long']]} item={r}
         onSave={(body) => list.run(() => api.patch(`/admin/requests/${r._id}`, body))} onCancel={() => window.location.reload()} />

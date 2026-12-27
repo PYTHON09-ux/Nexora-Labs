@@ -26,7 +26,7 @@ export function Notices() {
     return () => { socket.disconnect(); };
   }, [t]);
   useEffect(() => set(''), [pathname]);
-  return <div role="status" className="wrap">{note && <Link to="/dashboard" className="block rounded-md border border-cyan p-3 text-white">{note}</Link>}</div>;
+  return <div role="status" className="wrap">{note && <Link to="/dashboard" className="block rounded-md border border-cyan p-3 text-head">{note}</Link>}</div>;
 }
 
 export function Account() {
@@ -103,8 +103,8 @@ function Requests() {
   if (error) return <p>Requests couldn’t load. Refresh to try again.</p>;
   if (!data.length) return <p>No requests yet. <Link className="text-cyan" to="/request">Send your first one</Link>.</p>;
   return data.map((r) => <article key={r._id} className="mb-4 rounded-xl border border-line border-l-4 border-l-blue bg-panel p-6">
-    <h2 className="mb-1 text-2xl">{r.title}</h2><p>{r.service}. Status: <span className="text-white">{r.status.replace('_', ' ')}</span></p>
-    {r.adminNote && <p className="mt-2 text-white">Reply: {r.adminNote}</p>}
+    <h2 className="mb-1 text-2xl">{r.title}</h2><p>{r.service}. Status: <span className="text-head">{r.status.replace('_', ' ')}</span></p>
+    {r.adminNote && <p className="mt-2 text-head">Reply: {r.adminNote}</p>}
     {r.attachments.map((f, i) => <button key={f.publicId} className="mr-4 mt-2 text-cyan" onClick={() => open(r._id, i)}>{f.name}</button>)}
   </article>);
 }

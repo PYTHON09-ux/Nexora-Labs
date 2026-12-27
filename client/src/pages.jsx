@@ -59,11 +59,11 @@ export function Home() {
       <div className="grid gap-8 md:grid-cols-[1.3fr_1fr]">
         <div>{fields.map(([Icon, name, , c], i) => <button key={name} aria-pressed={i === active}
           onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)}
-          className={`flex w-full items-center gap-4 border-b border-line py-5 text-left font-display text-2xl transition-all md:text-3xl ${i === active ? 'pl-4 text-white' : ''}`}>
+          className={`flex w-full items-center gap-4 border-b border-line py-5 text-left font-display text-2xl transition-all md:text-3xl ${i === active ? 'pl-4 text-head' : ''}`}>
           <Icon style={{ color: c }} />{name}</button>)}</div>
         <motion.div key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="self-start rounded-2xl border border-line p-8 md:sticky md:top-28"
           style={{ background: `linear-gradient(150deg, ${color}33, #0D1326 60%)` }}>
-          <p className="mb-6 text-xl text-white">{about}</p><Link className="ghost" to={`/projects?category=${encodeURIComponent(category)}`}>See these projects</Link>
+          <p className="mb-6 text-xl text-head">{about}</p><Link className="ghost" to={`/projects?category=${encodeURIComponent(category)}`}>See these projects</Link>
         </motion.div>
       </div></section>
 
@@ -74,15 +74,15 @@ export function Home() {
         <li key={t} className="bg-ink p-6 transition-colors hover:bg-panel"><span className="font-display text-5xl text-blue">{i + 1}</span><h3 className="mt-8 mb-2 text-xl">{t}</h3><p>{d}</p></li>)}</ol></section>
 
     <section className="section grid gap-5 md:grid-cols-5">
-      <div className="rounded-2xl bg-blue p-10 text-white md:col-span-3"><h2 className="md:text-5xl">A mentor, your code, one to one.</h2>
-        <p className="mb-8 max-w-md">Work through your own project and understand every decision in it.</p><Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-ink" to="/request?service=One-to-one%20mentorship">Ask for mentorship</Link></div>
+      <div className="rounded-2xl bg-blue p-10 text-head md:col-span-3"><h2 className="md:text-5xl">A mentor, your code, one to one.</h2>
+        <p className="mb-8 max-w-md">Work through your own project and understand every decision in it.</p><Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-[#14151A]" to="/request?service=One-to-one%20mentorship">Ask for mentorship</Link></div>
       <ul className="space-y-6 rounded-2xl border border-line p-8 md:col-span-2">{[['Scope first', 'You know the deliverables before work starts.'], ['Visible progress', 'Review the work as it is built.'], ['Yours to maintain', 'Code, documentation and a walkthrough.']].map(([t, d]) =>
         <li key={t}><h3 className="text-xl">{t}</h3><p>{d}</p></li>)}</ul></section>
 
     {quotes?.length > 0 && <section className="section"><h2>What people say</h2><div className="grid gap-8 md:grid-cols-2">{quotes.map((q) =>
-      <blockquote key={q._id}><p className="font-display text-2xl text-white">“{q.quote}”</p><footer className="mt-3">{q.name}, {q.role}</footer></blockquote>)}</div></section>}
+      <blockquote key={q._id}><p className="font-display text-2xl text-head">“{q.quote}”</p><footer className="mt-3">{q.name}, {q.role}</footer></blockquote>)}</div></section>}
     {faqs?.length > 0 && <section className="section"><h2>Questions</h2>{faqs.map((f) =>
-      <details key={f._id} className="border-b border-line py-5"><summary className="cursor-pointer text-lg text-white">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
+      <details key={f._id} className="border-b border-line py-5"><summary className="cursor-pointer text-lg text-head">{f.question}</summary><p className="mt-2">{f.answer}</p></details>)}</section>}
     <Cta />
   </MotionConfig>);
 }
@@ -122,11 +122,11 @@ export function Detail() {
     <header className="grid items-center gap-8 md:grid-cols-2">
       <div className="flex flex-col items-start gap-4"><p className="font-mono text-sm text-cyan">{[p.category, p.difficulty].filter(Boolean).join(' / ')}</p>
         <h1 className="text-5xl">{p.title}</h1><p className="text-lg">{p.summary}</p>
-        <div className="flex flex-wrap gap-2">{p.technologies.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 text-sm text-white">{t}</span>)}</div>
+        <div className="flex flex-wrap gap-2">{p.technologies.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 text-sm text-head">{t}</span>)}</div>
         {ask}<p className="text-sm">{price(p)}. Available in your preferred language.</p></div>
       {p.thumbnail?.url && <img src={p.thumbnail.url} alt="" className="w-full rounded-2xl border border-line" />}
     </header>
-    {p.overview && <p className="my-12 max-w-2xl text-xl text-white">{p.overview}</p>}
+    {p.overview && <p className="my-12 max-w-2xl text-xl text-head">{p.overview}</p>}
     {p.modules?.length > 0 && <section><h2>Modules</h2><ol className="grid gap-4 sm:grid-cols-2">{p.modules.map((m, i) => {
       const ai = m.name === 'AI integration';
       return <li key={m.name} className={`rounded-2xl border p-6 ${ai ? 'border-violet bg-violet/15' : 'border-line bg-panel'}`}>
@@ -136,9 +136,9 @@ export function Detail() {
     {[['Problem statement', p.problem], ['Architecture', p.architecture]].map(([t, v]) => v && <section key={t} className="mt-10"><h3 className="mb-2 text-2xl">{t}</h3><p>{v}</p></section>)}
     {p.demoVideos?.map((u, i) => <a key={u} className="mt-4 block text-cyan" href={u} target="_blank" rel="noreferrer">Watch demo {i + 1}</a>)}
     <div className="mt-8 grid gap-4 md:grid-cols-2">{p.screenshots?.map((x) => <img key={x.publicId} src={x.url} alt={`${p.title} screenshot`} loading="lazy" />)}</div>
-    <section className="mt-16 rounded-3xl bg-gradient-to-br from-blue to-violet p-8 text-white md:p-12"><h2>Don’t just get a project. Learn to build it.</h2>
+    <section className="mt-16 rounded-3xl bg-gradient-to-br from-blue to-violet p-8 text-[#fff] [&_h2]:text-[#fff] [&_h3]:text-[#fff] md:p-12"><h2>Don’t just get a project. Learn to build it.</h2>
       <div className="mb-8 grid gap-6 md:grid-cols-3">{perks.map(([t, d]) => <div key={t}><h3 className="mb-1 text-xl">{t}</h3><p>{d}</p></div>)}</div>
-      <Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-ink" to={`/request?project=${p._id}&service=One-to-one%20mentorship`}>Start learning</Link></section>
+      <Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-[#14151A]" to={`/request?project=${p._id}&service=One-to-one%20mentorship`}>Start learning</Link></section>
     {related.length > 0 && <section className="mt-16"><h2>Related projects</h2><Grid items={related} /></section>}
   </article>);
 }
@@ -151,9 +151,9 @@ export function Services() {
     <Window name="nexora / services">
       <div className="grid md:grid-cols-[18rem_1fr]">
         <nav className="border-b border-line p-2 md:border-b-0 md:border-r">{services.map(([n], i) =>
-          <button key={n} aria-pressed={i === open} onClick={() => setOpen(i)} className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${i === open ? 'bg-blue text-white' : 'hover:text-white'}`}>{n}</button>)}</nav>
+          <button key={n} aria-pressed={i === open} onClick={() => setOpen(i)} className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${i === open ? 'bg-blue text-[#fff]' : 'hover:text-head'}`}>{n}</button>)}</nav>
         <motion.div key={open} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="p-8">
-          <h2>{name}</h2><p className="text-lg text-white">{desc}</p>
+          <h2>{name}</h2><p className="text-lg text-head">{desc}</p>
           <div className="my-6 flex flex-wrap gap-2">{tech.split(', ').map((t) => <span key={t} className="rounded border border-line px-3 py-1 font-mono text-sm text-cyan">{t}</span>)}</div>
           <p className="mb-8">Includes a scoping discussion, agreed deliverables and a walkthrough.</p>
           <Link className="btn" to={`/request?service=${encodeURIComponent(name)}`}>Submit a request</Link>
