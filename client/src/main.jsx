@@ -6,12 +6,14 @@ import { Account, RequestForm, Dashboard, Notices } from './account.jsx';
 import Admin from './admin.jsx';
 import Header, { Logo } from './Header.jsx';
 import WhatsApp from './WhatsApp.jsx';
+import Command from './Command.jsx';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <Header />
     <WhatsApp />
+    <Command />
     <Notices />
     <main><Routes>
       <Route path="/" element={<Home />} /><Route path="/projects" element={<Projects />} />
