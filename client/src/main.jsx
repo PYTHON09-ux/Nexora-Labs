@@ -4,15 +4,12 @@ import Home from './Home.jsx';
 import { Projects, Detail, Services, About } from './pages.jsx';
 import { Account, RequestForm, Dashboard, Notices } from './account.jsx';
 import Admin from './admin.jsx';
+import Header, { Logo } from './Header.jsx';
 import './index.css';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
-    <header className="sticky top-0 z-20 border-b border-line bg-ink/75 backdrop-blur"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-4">
-      <Link to="/" className="font-display text-xl font-bold text-white">Nexora Labs</Link>
-      <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm md:gap-6 md:text-base">{['projects', 'services', 'about'].map((x) =>
-        <NavLink key={x} to={`/${x}`} className={({ isActive }) => `capitalize ${isActive ? 'text-white' : ''}`}>{x}</NavLink>)}<NavLink to="/dashboard">My requests</NavLink></nav>
-    </div></header>
+    <Header />
     <Notices />
     <main><Routes>
       <Route path="/" element={<Home />} /><Route path="/projects" element={<Projects />} />
@@ -22,7 +19,7 @@ createRoot(document.getElementById('root')).render(
       <Route path="*" element={<p className="wrap py-20">Page not found. <Link to="/">Go home</Link></p>} />
     </Routes></main>
     <footer className="border-t border-line"><div className="wrap flex flex-wrap justify-between gap-8 py-14">
-      <p className="font-display text-3xl text-white">Build beyond the possible.</p>
+      <div><Logo /><p className="gradient-text mt-3 font-display text-3xl">Build beyond the possible.</p></div>
       <nav className="flex gap-6">{[['Projects', '/projects'], ['Services', '/services'], ['About', '/about'], ['Request help', '/request']].map(([t, to]) => <Link key={to} to={to}>{t}</Link>)}</nav>
     </div></footer>
   </BrowserRouter>,
