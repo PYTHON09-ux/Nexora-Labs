@@ -4,16 +4,16 @@ import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useApi, Grid } from './ui.jsx';
 
 const Glyph = lazy(() => import('./Glyph.jsx'));
-const areas = [['web', 'Full stack', 'MERN and Java web apps', '/projects?category=MERN+Stack', '#2B44FF'],
+const areas = [['web', 'Full stack', 'MERN and Java web apps', '/projects?category=MERN+Stack', '#6578FF'],
   ['ai', 'AI products', 'Assistants and smart features', '/projects?category=Generative+AI', '#FF5A1F'],
-  ['data', 'Python and ML', 'Models on real data', '/projects?category=AI+%2F+ML', '#0B6E64'],
-  ['mentor', 'Mentorship', 'One to one, in your language', '/request?service=One-to-one%20mentorship', '#5B3DF5']];
+  ['data', 'Python and ML', 'Models on real data', '/projects?category=AI+%2F+ML', '#17A392'],
+  ['mentor', 'Mentorship', 'One to one, in your language', '/request?service=One-to-one%20mentorship', '#8F73FF']];
 
 function Finder() {
   const [language, setLanguage] = useState('Java'), [difficulty, setDifficulty] = useState('Beginner');
   const { data, loading, error } = useApi('/projects', { language, difficulty });
   const chips = (value, set, options) => <div className="mb-5 flex flex-wrap gap-2">{options.map((o) =>
-    <button key={o} aria-pressed={o === value} onClick={() => set(o)} className={`rounded-full border px-5 py-2 ${o === value ? 'border-head bg-head text-[#fff]' : 'border-line text-head'}`}>{o}</button>)}</div>;
+    <button key={o} aria-pressed={o === value} onClick={() => set(o)} className={`rounded-full border px-5 py-2 ${o === value ? 'border-head bg-head text-ink' : 'border-line text-head'}`}>{o}</button>)}</div>;
   const message = encodeURIComponent(`Hi Nexora Labs, I want to build a ${difficulty.toLowerCase()} project in ${language}.`);
   return (<section className="section"><h2>Find your build</h2>
     <div className="grid gap-8 md:grid-cols-2">

@@ -32,7 +32,7 @@ export default function Command() {
             if (e.key === 'Enter' && found[at]) run(found[at][1]);
           }} />
         <div className="mt-2 max-h-72 overflow-y-auto">{found.map(([n, to], i) =>
-          <button key={to} onClick={() => run(to)} className={`block w-full rounded-lg px-3 py-2.5 text-left ${i === at ? 'bg-blue text-[#fff]' : ''}`}>{n}</button>)}
+          <button key={to} onClick={() => run(to)} className={`block w-full rounded-lg px-3 py-2.5 text-left ${i === at ? 'bg-blue text-ink' : ''}`}>{n}</button>)}
           {!found.length && <p className="p-3">No match. Try “projects”.</p>}</div>
       </div></div>}
   </>);

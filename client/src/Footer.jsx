@@ -3,7 +3,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react';
 
 const columns = [['Explore', [['Projects', '/projects'], ['Services', '/services'], ['About', '/about']]], ['Your space', [['Sign in', '/account'], ['My requests', '/dashboard'], ['Request help', '/request']]]];
 export default function Footer() {
-  return (<footer className="mt-16 rounded-t-3xl bg-head pb-24 text-[#B9BBC6]">
+  return (<footer className="mt-16 rounded-t-3xl border-t border-line bg-[#101117] pb-24 text-[#B9BBC6]">
     <div className="wrap py-14">
       <Link to="/request" className="group flex items-center justify-between gap-4 border-b border-[#33353F] pb-10 font-display text-4xl text-[#fff] md:text-6xl">
         Start your build<ArrowUpRight size={48} className="shrink-0 text-coral transition group-hover:rotate-45" /></Link>

@@ -1,4 +1,6 @@
 @tailwind base; @tailwind components; @tailwind utilities;
+:root { color-scheme: dark; --ink: 13 14 19; --panel: 23 24 32; --line: 45 47 59; --head: 243 242 236; --mist: 166 169 181; --blue: 134 150 255; --violet: 166 140 255; --cyan: 80 214 196; --coral: 255 112 60; }
+:root.light { color-scheme: light; --ink: 245 243 236; --panel: 255 255 255; --line: 220 216 203; --head: 20 21 26; --mist: 84 86 95; --blue: 43 68 255; --violet: 91 61 245; --cyan: 11 110 100; --coral: 255 90 31; }
 body { @apply bg-ink text-mist font-sans antialiased; }
 h1,h2,h3 { @apply font-display text-head tracking-tight; }
 h2 { @apply text-3xl md:text-5xl mb-8; }
@@ -7,9 +9,9 @@ h2 { @apply text-3xl md:text-5xl mb-8; }
   .wrap { @apply mx-auto max-w-6xl px-5; }
   .section { @apply wrap py-20 border-t border-line; }
   .btn { @apply inline-block rounded-lg bg-head px-6 py-3 font-medium text-[#fff] transition hover:bg-blue; }
-  .ghost { @apply inline-block rounded-lg border border-head px-6 py-3 text-head transition hover:bg-head hover:text-[#fff]; }
+  .ghost { @apply inline-block rounded-lg border border-head px-6 py-3 text-head transition hover:bg-head hover:text-ink; }
   .field { @apply rounded-lg border border-line bg-panel px-3 py-2 text-head; }
 }
-.gradient-text { color: #2B44FF; }
+.gradient-text { @apply text-blue; }
 .grid > * { min-width: 0; }
 @media (max-width: 640px) { h1 { font-size: 2.5rem !important; line-height: 1.1 !important; } .field { width: 100%; } }

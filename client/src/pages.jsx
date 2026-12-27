@@ -136,7 +136,7 @@ export function Detail() {
     {[['Problem statement', p.problem], ['Architecture', p.architecture]].map(([t, v]) => v && <section key={t} className="mt-10"><h3 className="mb-2 text-2xl">{t}</h3><p>{v}</p></section>)}
     {p.demoVideos?.map((u, i) => <a key={u} className="mt-4 block text-cyan" href={u} target="_blank" rel="noreferrer">Watch demo {i + 1}</a>)}
     <div className="mt-8 grid gap-4 md:grid-cols-2">{p.screenshots?.map((x) => <img key={x.publicId} src={x.url} alt={`${p.title} screenshot`} loading="lazy" />)}</div>
-    <section className="mt-16 rounded-3xl bg-gradient-to-br from-blue to-violet p-8 text-[#fff] [&_h2]:text-[#fff] [&_h3]:text-[#fff] md:p-12"><h2>Don’t just get a project. Learn to build it.</h2>
+    <section className="mt-16 rounded-3xl bg-gradient-to-br from-[#2B44FF] to-[#5B3DF5] p-8 text-[#fff] [&_h2]:text-[#fff] [&_h3]:text-[#fff] md:p-12"><h2>Don’t just get a project. Learn to build it.</h2>
       <div className="mb-8 grid gap-6 md:grid-cols-3">{perks.map(([t, d]) => <div key={t}><h3 className="mb-1 text-xl">{t}</h3><p>{d}</p></div>)}</div>
       <Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-[#14151A]" to={`/request?project=${p._id}&service=One-to-one%20mentorship`}>Start learning</Link></section>
     {related.length > 0 && <section className="mt-16"><h2>Related projects</h2><Grid items={related} /></section>}
@@ -151,7 +151,7 @@ export function Services() {
     <Window name="nexora / services">
       <div className="grid md:grid-cols-[18rem_1fr]">
         <nav className="border-b border-line p-2 md:border-b-0 md:border-r">{services.map(([n], i) =>
-          <button key={n} aria-pressed={i === open} onClick={() => setOpen(i)} className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${i === open ? 'bg-blue text-[#fff]' : 'hover:text-head'}`}>{n}</button>)}</nav>
+          <button key={n} aria-pressed={i === open} onClick={() => setOpen(i)} className={`block w-full rounded-md px-3 py-2.5 text-left text-sm ${i === open ? 'bg-blue text-ink' : 'hover:text-head'}`}>{n}</button>)}</nav>
         <motion.div key={open} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} className="p-8">
           <h2>{name}</h2><p className="text-lg text-head">{desc}</p>
           <div className="my-6 flex flex-wrap gap-2">{tech.split(', ').map((t) => <span key={t} className="rounded border border-line px-3 py-1 font-mono text-sm text-cyan">{t}</span>)}</div>
