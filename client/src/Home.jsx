@@ -37,7 +37,7 @@ const output = 'Ready: Git\nReady: MERN\nReady: Java';
 function Editor() {
   const [file, setFile] = useState('Main.java'), [ran, setRan] = useState(false);
   return (<Window name={`nexora-workspace / ${file}`}>
-    <div className="flex border-b border-line font-mono text-xs">{Object.keys(files).map((f) =>
+    <div className="flex overflow-x-auto border-b border-line font-mono text-xs">{Object.keys(files).map((f) =>
       <button key={f} aria-pressed={f === file} onClick={() => { setFile(f); setRan(false); }}
         className={`border-r border-line px-4 py-2.5 ${f === file ? 'bg-ink text-white shadow-[inset_0_2px_0_#3D6BFF]' : ''}`}>{f}</button>)}
       {file === 'Main.java' && <button onClick={() => setRan(true)} className="ml-auto flex items-center gap-1 px-4 text-cyan"><Play size={14} />Run</button>}</div>
@@ -68,7 +68,7 @@ export default function Home() {
   return (<>
     <section className="wrap pt-20 pb-12 text-center">
       <h1 className="mx-auto max-w-4xl text-5xl font-bold md:text-7xl">Ideas Into Intelligence. Technology Into Reality.</h1>
-      <p className="mx-auto my-6 max-w-xl text-lg">Learn and build with a mentor, using the tools working developers use.</p>
+      <p className="mx-auto my-6 max-w-xl text-lg">Don’t just get a project: build it one to one with a mentor, in the language you choose.</p>
       <div className="flex flex-wrap justify-center gap-3"><Link className="btn" to="/projects">Explore Projects</Link><Link className="ghost" to="/request">Request a Custom Project</Link></div>
     </section>
     <section className="wrap grid gap-5 pb-10 lg:grid-cols-[1.6fr_1fr]">
@@ -91,7 +91,7 @@ export default function Home() {
     </section>
 
     <section className="section grid items-center gap-8 md:grid-cols-2">
-      <div><h2>Software that reaches hardware</h2><p className="mb-6">IoT, embedded systems and robotics, from circuit board to dashboard.</p><Link className="ghost" to="/services">See our services</Link></div>
+      <div><h2>Software, down to the silicon</h2><p className="mb-6">Understand what your code runs on, then build the software on top of it.</p><Link className="ghost" to="/services">See our services</Link></div>
       <div className="h-80">{webgl && <Suspense fallback={null}><Chip color="#22D3EE" /></Suspense>}</div>
     </section>
 

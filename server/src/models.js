@@ -17,7 +17,7 @@ export const Project = model('Project', new Schema({
   category: { type: String, index: true }, languages: [String], technologies: [String],
   difficulty: { type: String, enum: ['Beginner', 'Intermediate', 'Advanced'] },
   projectType: String, price: { type: Number, default: null }, // null = request quote
-  features: [String], outcomes: [String], deliverables: [String], hasDocs: Boolean,
+  features: [String], modules: [{ _id: false, name: String, detail: String }], outcomes: [String], deliverables: [String], hasDocs: Boolean,
   thumbnail: file, screenshots: [file], demoVideos: [String],
   featured: Boolean, published: { type: Boolean, default: false }, views: { type: Number, default: 0 },
 }, opts));

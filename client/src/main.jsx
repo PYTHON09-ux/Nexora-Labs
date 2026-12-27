@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <header className="sticky top-0 z-20 border-b border-line bg-ink/75 backdrop-blur"><div className="wrap flex flex-wrap items-center justify-between gap-4 py-4">
       <Link to="/" className="font-display text-xl font-bold text-white">Nexora Labs</Link>
-      <nav className="flex gap-6">{['projects', 'services', 'about'].map((x) =>
+      <nav className="flex flex-wrap gap-x-4 gap-y-2 text-sm md:gap-6 md:text-base">{['projects', 'services', 'about'].map((x) =>
         <NavLink key={x} to={`/${x}`} className={({ isActive }) => `capitalize ${isActive ? 'text-white' : ''}`}>{x}</NavLink>)}<NavLink to="/dashboard">My requests</NavLink></nav>
     </div></header>
     <Notices />

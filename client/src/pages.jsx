@@ -14,8 +14,6 @@ const services = [
   ['AI project development', 'Machine learning, generative AI and agent systems.', 'Python, PyTorch, LLM APIs'],
   ['Blockchain development', 'Smart contracts and Web3 applications.', 'Solidity, Ethereum'],
   ['Full-stack development', 'Web applications from database to interface.', 'MongoDB, Express, React, Node.js'],
-  ['IoT and hardware integration', 'Sensors, connected devices and dashboards.', 'ESP32, Raspberry Pi, MQTT'],
-  ['Embedded systems development', 'Firmware for microcontroller-based products.', 'C, C++, RTOS'],
   ['Debugging and project assistance', 'Find and fix problems in an existing project.', 'Your existing stack'],
   ['Technical consultation', 'A review of your idea, architecture or plan.', 'Any area we cover'],
 ];
@@ -89,7 +87,7 @@ export function Home() {
   </MotionConfig>);
 }
 
-const categories = ['AI / ML', 'Generative AI', 'Blockchain', 'MERN Stack', 'Full Stack', 'Python', 'Java', 'Android Development', 'IoT', 'Robotics', 'Embedded Systems', 'Cybersecurity', 'Other Technologies'];
+const categories = ['MERN Stack', 'Full Stack', 'Java', 'Python', 'AI / ML', 'Generative AI'];
 export function Projects() {
   const [params, setParams] = useSearchParams();
   const set = (k, v) => setParams((p) => { v ? p.set(k, v) : p.delete(k); if (k !== 'page') p.delete('page'); return p; }, { replace: true });
@@ -111,23 +109,36 @@ export function Projects() {
   </div>);
 }
 
+const perks = [['One-to-one sessions', 'A mentor works through your questions with you.'], ['Any language', 'Ask for Java, Python, JavaScript or the one you study.'],
+  ['Build to understand', 'You learn the why behind each module by making it.']];
 export function Detail() {
   const { slug } = useParams();
   const { data, loading, error } = useApi(`/projects/${slug}`);
   if (loading) return <p className="wrap py-12">Loading project…</p>;
   if (error) return <p className="wrap py-12">That project couldn’t load. <Link className="text-cyan" to="/projects">Back to projects</Link></p>;
   const { project: p, related } = data;
-  const text = [['Overview', p.overview], ['Problem statement', p.problem], ['Architecture and workflow', p.architecture]];
-  const lists = [['Features', p.features], ['Technologies', p.technologies], ['Learning outcomes', p.outcomes], ['Deliverables', p.deliverables]];
-  return (<article className="wrap py-12">
-    {p.thumbnail?.url && <img src={p.thumbnail.url} alt="" className="mb-8 w-full rounded-lg" />}
-    <h1 className="text-4xl">{p.title}</h1><p className="my-4 text-lg">{p.summary}</p>
-    <p className="mb-4 text-white">{price(p)}{p.hasDocs && ', documentation included'}</p>
-    <Link className="btn" to={`/request?project=${p._id}`}>Request this project</Link>
-    <div className="max-w-2xl">{text.map(([t, v]) => v && <section key={t} className="mt-10"><h3 className="text-2xl mb-2">{t}</h3><p className="whitespace-pre-line">{v}</p></section>)}
-      {lists.map(([t, v]) => v?.length > 0 && <section key={t} className="mt-10"><h3 className="text-2xl mb-2">{t}</h3><ul className="list-disc pl-5">{v.map((x) => <li key={x}>{x}</li>)}</ul></section>)}
-      {p.demoVideos?.map((u, i) => <a key={u} className="mt-4 block text-cyan" href={u} target="_blank" rel="noreferrer">Watch demo {i + 1}</a>)}</div>
-    <div className="mt-10 grid gap-4 md:grid-cols-2">{p.screenshots?.map((s) => <img key={s.publicId} src={s.url} alt={`${p.title} screenshot`} loading="lazy" />)}</div>
+  const ask = <Link className="btn text-center" to={`/request?project=${p._id}&service=One-to-one%20mentorship`}>Build this with a mentor</Link>;
+  return (<article className="wrap py-8 md:py-12">
+    <header className="grid items-center gap-8 md:grid-cols-2">
+      <div className="flex flex-col items-start gap-4"><p className="font-mono text-sm text-cyan">{[p.category, p.difficulty].filter(Boolean).join(' / ')}</p>
+        <h1 className="text-5xl">{p.title}</h1><p className="text-lg">{p.summary}</p>
+        <div className="flex flex-wrap gap-2">{p.technologies.map((t) => <span key={t} className="rounded-full border border-line px-3 py-1 text-sm text-white">{t}</span>)}</div>
+        {ask}<p className="text-sm">{price(p)}. Available in your preferred language.</p></div>
+      {p.thumbnail?.url && <img src={p.thumbnail.url} alt="" className="w-full rounded-2xl border border-line" />}
+    </header>
+    {p.overview && <p className="my-12 max-w-2xl text-xl text-white">{p.overview}</p>}
+    {p.modules?.length > 0 && <section><h2>Modules</h2><ol className="grid gap-4 sm:grid-cols-2">{p.modules.map((m, i) => {
+      const ai = m.name === 'AI integration';
+      return <li key={m.name} className={`rounded-2xl border p-6 ${ai ? 'border-violet bg-violet/15' : 'border-line bg-panel'}`}>
+        <span className="font-mono text-sm text-cyan">{ai ? 'AI' : `0${i + 1}`}</span><h3 className="my-2 text-xl">{m.name}</h3><p>{m.detail}</p></li>; })}</ol></section>}
+    <div className="mt-12 grid gap-8 md:grid-cols-3">{[['Features', p.features], ['What you learn', p.outcomes], ['What you get', p.deliverables]].map(([t, v]) => v?.length > 0 &&
+      <section key={t}><h3 className="mb-4 text-2xl">{t}</h3><ul className="space-y-2">{v.map((x) => <li key={x} className="border-l-2 border-blue pl-3">{x}</li>)}</ul></section>)}</div>
+    {[['Problem statement', p.problem], ['Architecture', p.architecture]].map(([t, v]) => v && <section key={t} className="mt-10"><h3 className="mb-2 text-2xl">{t}</h3><p>{v}</p></section>)}
+    {p.demoVideos?.map((u, i) => <a key={u} className="mt-4 block text-cyan" href={u} target="_blank" rel="noreferrer">Watch demo {i + 1}</a>)}
+    <div className="mt-8 grid gap-4 md:grid-cols-2">{p.screenshots?.map((x) => <img key={x.publicId} src={x.url} alt={`${p.title} screenshot`} loading="lazy" />)}</div>
+    <section className="mt-16 rounded-3xl bg-gradient-to-br from-blue to-violet p-8 text-white md:p-12"><h2>Don’t just get a project. Learn to build it.</h2>
+      <div className="mb-8 grid gap-6 md:grid-cols-3">{perks.map(([t, d]) => <div key={t}><h3 className="mb-1 text-xl">{t}</h3><p>{d}</p></div>)}</div>
+      <Link className="inline-block rounded-md bg-white px-5 py-3 font-medium text-ink" to={`/request?project=${p._id}&service=One-to-one%20mentorship`}>Start learning</Link></section>
     {related.length > 0 && <section className="mt-16"><h2>Related projects</h2><Grid items={related} /></section>}
   </article>);
 }

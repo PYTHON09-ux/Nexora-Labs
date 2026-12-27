@@ -27,7 +27,8 @@ export const Card = ({ p }) => (
       <p className="text-sm">{p.summary}</p>
       <p className="text-sm text-cyan">{p.technologies?.join(', ')}</p>
       <p className="text-sm">{[p.difficulty, p.projectType].filter(Boolean).join(' / ')}</p>
-      <div className="mt-auto flex items-center justify-between">
+      <p className="text-xs text-white">1:1 mentor, any language</p>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
         <span className="text-white">{price(p)}</span>
         <Link className="ghost" to={`/projects/${p.slug}`}>View details</Link>
       </div>
