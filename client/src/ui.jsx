@@ -16,7 +16,12 @@ export function useApi(url, params) {
   }, [url, key]);
   return state;
 }
-export const price = (p) => p.price == null ? 'Request quote' : `₹${p.price.toLocaleString('en-IN')}`;
+const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
+export const price = (p) => p.price == null ? 'Request quote' : (<span>
+  {p.originalPrice > p.price && <s className="mr-2 text-mist">{rupees(p.originalPrice)}</s>}
+  <b className="text-xl text-head">{rupees(p.price)}</b>
+  {p.originalPrice > p.price && <span className="ml-2 text-sm text-cyan">{Math.round((1 - p.price / p.originalPrice) * 100)}% off</span>}
+</span>);
 
 export const Card = ({ p }) => (
   <article className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-panel transition duration-300 hover:-translate-y-1 hover:border-blue">

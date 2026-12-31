@@ -94,7 +94,7 @@ function Requests() {
 }
 
 const projectFields = [['title', 'text'], ['summary', 'long'], ['category', ['AI / ML', 'Generative AI', 'Blockchain', 'MERN Stack', 'Full Stack', 'Python', 'Java', 'Android Development', 'IoT', 'Robotics', 'Embedded Systems', 'Cybersecurity', 'Other Technologies']],
-  ['difficulty', ['Beginner', 'Intermediate', 'Advanced']], ['projectType', 'text'], ['price', 'number'], ['languages', 'lines'], ['technologies', 'lines'],
+  ['difficulty', ['Beginner', 'Intermediate', 'Advanced']], ['projectType', 'text'], ['price', 'number'], ['originalPrice', 'number'], ['languages', 'lines'], ['technologies', 'lines'],
   ['overview', 'long'], ['problem', 'long'], ['architecture', 'long'], ['features', 'lines'], ['outcomes', 'lines'], ['deliverables', 'lines'], ['demoVideos', 'lines'],
   ['hasDocs', 'check'], ['featured', 'check'], ['published', 'check']];
 const tabs = {

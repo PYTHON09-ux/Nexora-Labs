@@ -34,7 +34,7 @@ r.get('/auth/me', auth, (req, res) => res.json(req.user));
 const projectSchema = z.object({
   title: text, summary: optional, overview: optional, problem: optional, architecture: optional, category: optional,
   languages: list, technologies: list, difficulty: z.enum(['Beginner', 'Intermediate', 'Advanced']),
-  projectType: optional, price: z.number().nonnegative().nullable(), features: list, outcomes: list,
+  projectType: optional, price: z.number().nonnegative().nullable(), originalPrice: z.number().nonnegative(), features: list, outcomes: list,
   deliverables: list, hasDocs: z.boolean(), demoVideos: z.array(z.string().url()),
   featured: z.boolean(), published: z.boolean(),
 }).partial();
